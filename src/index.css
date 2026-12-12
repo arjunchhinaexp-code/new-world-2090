@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-obsidian: #07090e;
+  --color-titanium: #d4d7dd;
+  --color-amber: #ffb020;
+  --color-emerald: #10b981;
+  --color-hairline: rgba(255, 255, 255, 0.12);
+  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #07090e;
+  color: #d4d7dd;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer base {
+canvas {
+    touch-action: none;
+    display: block;
+  }
+  
+  ::selection {
+    background: #ffb020;
+    color: #07090e;
+  }
+  
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  
+  :focus-visible {
+    outline: 1px solid #ffb020;
+    outline-offset: 2px;
+  }
+}
+
+/* Small capitals used for every instrument label. */
+.label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(212, 215, 221, 0.5);
+}
+
+.readout {
+  font-variant-numeric: tabular-nums;
+  color: #d4d7dd;
+}
+
+/* A panel is a hairline box on near-black, with a tick at each corner. No blur, no glass. */
+.plate {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(7, 9, 14, 0.82);
+}
+.plate::before,
+.plate::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+}
+.plate::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid #ffb020;
+  border-left: 1px solid #ffb020;
+}
+.plate::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid #ffb020;
+  border-right: 1px solid #ffb020;
+}
+
+/* Tags pinned to the structure in the 3D view. */
+.node-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 9px 4px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(7, 9, 14, 0.78);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(212, 215, 221, 0.75);
+  transition: border-color 0.2s, color 0.2s, opacity 0.25s;
+  position: relative;
+}
+.node-tag:hover,
+.node-tag.is-on {
+  border-color: #ffb020;
+  color: #d4d7dd;
+}
+.node-tag__code {
+  padding: 1px 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffb020;
+}
+.node-tag.is-on .node-tag__code {
+  background: #ffb020;
+  color: #07090e;
+}
+.node-tag::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(rgba(255, 176, 32, 0.7), transparent);
+}
+
+@layer base {
+  select {
+    font: inherit;
+    color: #d4d7dd;
+    background: #0b0e14;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    padding: 7px 26px 7px 9px;
+    width: 100%;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #ffb020 50%), linear-gradient(135deg, #ffb020 50%, transparent 50%);
+    background-position: calc(100% - 13px) 50%, calc(100% - 9px) 50%;
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
